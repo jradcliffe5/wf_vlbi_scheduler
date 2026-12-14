@@ -815,7 +815,11 @@ def _vex_onsource_seconds(sched, source=None, mk5clip=False,
 		while block_end < len(sched) and sched[block_end].get('source') == lead_source:
 			block_end += 1
 		block_time = sum(_scan_onsource_seconds(s) for s in sched[:block_end])
-		if block_time > mk5clip_seconds:
+		# Don't clip if the leading block is the requested source itself or the
+		# whole schedule (e.g. a single-target schedule with no calibrators).
+		is_target_block = (source is not None and lead_source == source) \
+				or block_end >= len(sched)
+		if block_time > mk5clip_seconds and not is_target_block:
 			start = block_end - 1
 
 	total = 0.0

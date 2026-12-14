@@ -47,8 +47,8 @@ def set_inputs(inputs):
             pointing_centre, prefix, filter_distance, radius, MSSC_value,\
             MSSC_additions, npc, clip_phase_centres, sortby, exclusion_radius
 
-    do_targeted = ast.literal_eval(inputs.get('do_targeted', 'True'))
-    catalogue = str(inputs.get('catalogue', ""))
+    do_targeted = ast.literal_eval(str(inputs.get('do_targeted', inputs.get('targeted', 'True'))))
+    catalogue = str(inputs.get('catalogue', inputs.get('catalog', "")))
     cat_type = str(inputs.get('table_format', 'csv'))
     RA_column = str(inputs.get('RA_column', "RA"))
     Dec_column = str(inputs.get('Dec_column', "DEC"))
@@ -61,7 +61,7 @@ def set_inputs(inputs):
     filter_overlap= ast.literal_eval(inputs.get('filter_overlap', 'True'))
     do_plots= ast.literal_eval(inputs.get('do_plots', 'True'))
     PB_plots = ast.literal_eval(inputs.get('PBs', '[64,22,12]'))
-    freq = inputs.get('observing_frequency', -1)
+    freq = float(inputs.get('observing_frequency', -1))
     output_correlation_list = ast.literal_eval(inputs.get('write_correlation_list', 'True'))
     phase_centre_format = str(inputs.get('phase_centre_format', 'difx').split(','))
     pointing_centre = ast.literal_eval(inputs.get('pointing_centre', '[None,None]'))
@@ -193,6 +193,8 @@ for source_name in sources_use:
         ra_center = Angle(vexfile.source[source_name]['ra']).degree
         dec_center = Angle(vexfile.source[source_name]['dec']).degree
         pointing_centre = [ra_center, dec_center]
+    else:
+        ra_center, dec_center = pointing_centre
     ras.append(ra_center)
     decs.append(dec_center)
 
